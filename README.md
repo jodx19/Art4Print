@@ -1,90 +1,79 @@
-# Art4Print | آرت فور برينت 🎨
-> **مكتبتك في أي مكان — Your Library. Anywhere.**
+# Art4Print
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](#) 
-[![Tech Stack](https://img.shields.io/badge/tech-HTML5%20%7C%20CSS3%20%7C%20JS-blue.svg)](#)
+![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel)
 
-**Art4Print** is a premium, high-converting landing page designed for a professional printing and binding library located in Minya, Egypt. It features a modern UI/UX with smooth animations, modular architecture, and a focus on university students and professionals.
+Website for **Art4Print**, a printing and binding library in Minya, Egypt (Arabic: آرت فور برينت). It is a bilingual storefront for students and professionals with an admin dashboard for managing products and uploaded files.
 
----
+## Features
 
-## 🌟 Features | المميزات
+**Storefront** (`public/`)
+- Arabic and English content, responsive layout
+- Sticky navigation, animated hero, marquee strip, brand section, services grid, special offer, "how it works" steps, testimonials, contact section and footer
+- Scroll animations with Intersection Observer
+- Order and contact links to WhatsApp
 
-### 🇸🇦 Arabic (العربية)
-- **تصميم بريميوم**: واجهة مستخدم عصرية تعتمد على أحدث معايير الـ UI/UX.
-- **متجاوب بالكامل**: يعمل بكفاءة عالية على جميع الأجهزة (موبايل، تابلت، ديسكتوب).
-- **حركات انسيابية**: استخدام الـ Intersection Observer لتقديم حركات ظهور احترافية.
-- **نظام ألوان مخصص**: هوية بصرية قوية تعتمد على تدرجات البنفسجي والمجنتة والسيان.
-- **تواصل فوري**: ربط مباشر مع خدمة الواتساب لسهولة الطلب.
+**Admin dashboard** (`private/admin/`)
+- Login with a session cookie (served only to signed-in admins)
+- Create, edit and delete products
+- Upload and delete images and files (4 MB per file) with a media library
 
-### 🇺🇸 English
-- **Premium Design**: Modern UI based on the latest design trends.
-- **Fully Responsive**: Optimized for Mobile, Tablet, and Desktop.
-- **Smooth Animations**: Uses Intersection Observer for high-performance entrance effects.
-- **Custom Identity**: Strong visual brand using Violet, Magenta, and Cyan gradients.
-- **Instant Contact**: Direct integration with WhatsApp for seamless ordering.
+**API** (`server/`)
+- `GET /api/products`, `GET /api/categories`
+- `POST`, `PUT`, `DELETE /api/products` (admin only)
+- `GET`, `POST`, `DELETE /api/uploads` (admin only)
+- `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
+- Passwords are salted and hashed with scrypt. Database tables are created automatically on first run.
 
----
+## Tech stack
 
-## 🏗️ Technical Stack | التقنيات المستخدمة
+| Part | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, vanilla JavaScript, Cairo and Playfair Display fonts, Tabler Icons |
+| Backend | Node.js 20+, Express 4, Multer |
+| Database | PostgreSQL (Neon) through `pg` |
+| File storage | Vercel Blob |
+| Hosting | Vercel (static files plus an Express app as a serverless function) |
 
-- **Frontend**: HTML5, Vanilla CSS3, Javascript (ES6+).
-- **Typography**: [Cairo](https://fonts.google.com/specimen/Cairo) (Arabic) & [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) (Display).
-- **Icons**: [Tabler Icons](https://tabler-icons.io/).
-- **Architecture**: Modular separation (HTML/CSS/JS) for scalability.
+## Project structure
 
----
+```text
+public/          Storefront (index.html, style.css, script.js)
+private/admin/   Admin dashboard
+api/index.js     Vercel function entry point
+server/          Express app: app.js, api.js, auth.js, db.js, index.js (local server)
+vercel.json      Routing for /api and /admin
+```
 
-## 📸 Sections | أقسام الصفحة
+## Getting started
 
-1. **Sticky Navigation**: Glassmorphism effect with blur filter.
-2. **Hero Section**: Animated orbs and shimmer text effects.
-3. **Marquee Ticker**: Infinite scrolling brand strip.
-4. **Brand Identity**: Visual showcase of colors and typography.
-5. **Services Grid**: 6 interactive cards with gradient-reveal hover states.
-6. **Special Offer**: Dark-themed section with "Price Showcase".
-7. **How it Works**: 4-step process guide.
-8. **Testimonials**: Social proof from university students.
-9. **Contact**: WhatsApp integration and order form.
-10. **Footer**: Detailed site map and copyright info.
-
----
-
-## 🚀 Getting Started | البدء
-
-**Stack**: static storefront (`public/`) + Express API as a Vercel Function (`api/index.js`) · **Postgres (Neon)** · **Vercel Blob** for images/files.
-
-### Deploy on Vercel
-1. Vercel dashboard → *Storage* → create **Neon Postgres** and a **Blob** store, and connect both to the project (this adds `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` automatically).
-2. *Settings → Environment Variables*: add `ADMIN_USERNAME` and `ADMIN_PASSWORD` (used once to create the first admin).
-3. Push to GitHub → Vercel redeploys. Tables are created automatically on the first request.
-
-### Run locally
 ```bash
 npm install
-cp .env.example .env     # fill DATABASE_URL, BLOB_READ_WRITE_TOKEN, ADMIN_*
+cp .env.example .env     # fill in the values below
 npm start                # http://localhost:3000
 ```
 
-- **الأدمن**: زر القفل 🔒 في الفوتر يفتح نافذة الدخول ثم يحوّل تلقائياً إلى `/admin`. غير المسجل يُعاد للصفحة الرئيسية.
-- **اللوحة**: إضافة/تعديل/حذف المنتجات، رفع الصور والملفات (حتى 4MB للملف)، ومكتبة وسائط.
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Postgres connection string |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob read-write token |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | First admin account, created only when the users table is empty |
+| `PORT` | Local server port |
 
-### Structure
-```
-public/          storefront (index.html, style.css, script.js)
-private/admin/   admin dashboard (served only to logged-in admins)
-api/index.js     Vercel Function entry
-server/          Express app (app.js · api.js · auth.js · db.js · index.js for local)
-vercel.json      routing for /api and /admin
-```
----
+Never commit a real `.env` file.
 
-## 📞 Contact | تواصل معنا
+### Deploy on Vercel
 
-- **Phone/WhatsApp**: +20 1141431662
-- **Location**: Minya — Shalaby, Next to Al-Adawy Roastery.
-- **Developer**: [Antigravity AI Assistant]
+1. Create a Neon Postgres database and a Blob store in the Vercel dashboard and connect them to the project. This adds `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN`.
+2. Add `ADMIN_USERNAME` and `ADMIN_PASSWORD` under Settings, Environment Variables.
+3. Push to GitHub. Vercel redeploys and the tables are created on the first request.
 
----
+## License
 
-Developed with ❤️ for **Art4Print Library**.
+No license file is included in this repository yet.
+
+## Author
+
+Mahmoud El Safi, built for Art4Print Library.
