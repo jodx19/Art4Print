@@ -17,6 +17,11 @@ app.use((_req, res, next) => {
 });
 app.use(express.json({ limit: '100kb' }));
 
+// Local development only: on Vercel the static storefront in /public is served by the CDN.
+if (!process.env.VERCEL) {
+    app.use(express.static(path.join(__dirname, '..', 'public'), { dotfiles: 'deny', extensions: ['html'] }));
+}
+
 // Make sure tables exist (once per cold start) before handling any dynamic request.
 app.use(auth.wrap(async (_req, _res, next) => { await db.init(); next(); }));
 
@@ -27,11 +32,6 @@ app.use('/api', api);
 const ADMIN_DIR = path.join(__dirname, '..', 'private', 'admin');
 app.get(['/admin', '/admin/'], auth.requireAdminPage, (_req, res) => res.sendFile(path.join(ADMIN_DIR, 'index.html')));
 app.use('/admin', auth.requireAdminPage, express.static(ADMIN_DIR, { index: false, redirect: false }));
-
-// Local development only: on Vercel the static storefront in /public is served by the CDN.
-if (!process.env.VERCEL) {
-    app.use(express.static(path.join(__dirname, '..', 'public'), { dotfiles: 'deny', extensions: ['html'] }));
-}
 
 app.use((err, _req, res, _next) => {
     console.error(err);

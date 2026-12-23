@@ -1,10 +1,11 @@
 'use strict';
 const { Pool } = require('pg');
 
-if (!process.env.DATABASE_URL) {
-    console.warn('⚠️  DATABASE_URL is not set — database calls will fail.');
+const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_URL_NON_POOLING;
+if (!DB_URL) {
+    console.warn('⚠️  DATABASE_URL / POSTGRES_URL is not set — database calls will fail.');
 }
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 3, idleTimeoutMillis: 10000 });
+const pool = new Pool({ connectionString: DB_URL, max: 3, idleTimeoutMillis: 10000 });
 
 /** Run a parameterised query and return the rows. */
 const q = async (text, params = []) => (await pool.query(text, params)).rows;

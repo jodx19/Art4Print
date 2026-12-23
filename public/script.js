@@ -4,8 +4,8 @@
    ============================================================ */
 
 /* ─── Constants ─────────────────────────────────── */
-const WA_NUMBER  = '201141431662';
-const TG_LINK    = 'https://t.me/+201141431662';
+const WA_NUMBER  = '201126727618';
+const TG_LINK    = 'https://t.me/+201126727618';
 const WA_LINK    = `https://wa.me/${WA_NUMBER}`;
 const API_PRODUCTS = '/api/products';
 

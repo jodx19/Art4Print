@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 270" width="580" height="270" role="img" aria-label="Art Print Logo">
+  <title>Art Print</title>
+  <defs>
+    <mask id="artprint-mask-dark" maskUnits="userSpaceOnUse" x="0" y="0" width="580" height="270">
+      <rect x="0" y="0" width="580" height="270" fill="#ffffff"/>
+      <g transform="translate(342, 35) scale(1.25, 1.06)">
+        <g fill="#000000">
+          <path d="M 0 0 H 16.5 A 10.5 10.5 0 0 1 16.5 21 H 8 V 34 H 0 Z"/>
+          <path d="M 34 0 H 50.5 A 10 10 0 0 1 52.5 19.5 L 62.5 34 H 52.8 L 44.2 21 H 42 V 34 H 34 Z"/>
+          <path d="M 70 0 H 78.5 V 34 H 70 Z"/>
+          <path d="M 86.5 0 H 94.5 L 106.5 20 V 0 H 114.5 V 34 H 106.5 L 94.5 14 V 34 H 86.5 Z"/>
+          <path d="M 122 0 H 152 V 7.5 H 141 V 34 H 133 V 7.5 H 122 Z"/>
+        </g>
+        <g fill="#ffffff">
+          <path d="M 8 6.5 V 14.5 H 15.5 A 4 4 0 0 0 15.5 6.5 Z"/>
+          <path d="M 42 6.5 V 14.5 H 49.5 A 4 4 0 0 0 49.5 6.5 Z"/>
+        </g>
+      </g>
+    </mask>
+  </defs>
+  <path fill="#00c4e0" d="M 97 24 H 148 L 220 240 H 167 L 122.5 102 L 78 240 H 25 Z"/>
+  <path fill="#ffd000" d="M 240 72 H 276 A 22 22 0 0 1 276 116 H 240 Z"/>
+  <path fill="#ffd000" d="M 240 160 L 302 240 H 240 Z"/>
+  <path fill="#ec008c" mask="url(#artprint-mask-dark)" d="M 296 24 H 554 V 84 H 400 V 168 C 400 192, 414 204, 434 204 C 456 204, 468 190, 468 164 C 468 153, 463 145, 455 140 L 488 124 C 501 135, 506 150, 506 170 C 506 218, 474 244, 430 244 C 402 244, 384 234, 375 225 V 240 H 369 V 220 C 365 216, 362 213, 359 209 V 240 H 353 V 203 C 341 193, 331 183, 323 175 C 312 164, 304 157, 296 154 C 326 146, 346 126, 346 96 C 346 64, 330 32, 296 24 Z"/>
+</svg>
+

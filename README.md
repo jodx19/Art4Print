@@ -66,9 +66,6 @@ cp .env.example .env     # fill DATABASE_URL, BLOB_READ_WRITE_TOKEN, ADMIN_*
 npm start                # http://localhost:3000
 ```
 
-- **الأدمن**: زر القفل 🔒 في الفوتر يفتح نافذة الدخول ثم يحوّل تلقائياً إلى `/admin`. غير المسجل يُعاد للصفحة الرئيسية.
-- **اللوحة**: إضافة/تعديل/حذف المنتجات، رفع الصور والملفات (حتى 4MB للملف)، ومكتبة وسائط.
-
 ### Structure
 ```
 public/          storefront (index.html, style.css, script.js)
@@ -81,10 +78,10 @@ vercel.json      routing for /api and /admin
 
 ## 📞 Contact | تواصل معنا
 
-- **Phone/WhatsApp**: +20 1141431662
-- **Location**: Minya — Shalaby, Next to Al-Adawy Roastery.
+- **Phone/WhatsApp**: +20 1126727618
+- **Location**: New Minya — Minya Plaza Mall, 1st Upper Floor, Next to Deraya University (المنيا الجديدة — مول المنيا بلازا الدور الأول علوي بجوار جامعة دراية).
 - **Developer**: [Antigravity AI Assistant]
 
 ---
 
-Developed with ❤️ for **Art4Print Library**.
+Developed with elSafi ❤️ for **Art4Print Library**.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Print — Brand Identity Board</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    background: #fafaf8;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding: 40px 48px;
+    color: #0a0a0f;
+  }
+  .board {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 22px;
+  }
+  .header {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 3px solid #0a0a0f;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .header b { font-size: 26px; letter-spacing: 4px; }
+  .header span { font-size: 13px; color: #6b7280; letter-spacing: 2px; font-weight: 700; }
+  .tile {
+    border-radius: 20px;
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 240px;
+  }
+  .tile img { max-width: 86%; max-height: 190px; object-fit: contain; }
+  .tile.primary { grid-row: span 2; background: #0a0a0f; min-height: 500px; }
+  .tile.primary img { max-height: 280px; }
+  .tile.light { background: #ffffff; border: 1px solid rgba(0,0,0,0.08); }
+  .tile.violet { background: #3d1a8c; }
+  .tile.icon-box { background: #ece8f8; }
+  .tile.icon-box img { width: 150px; height: 150px; border-radius: 32px; box-shadow: 0 18px 40px rgba(10,10,15,0.28); }
+  .tile.mock { background: #f2eef9; gap: 20px; flex-wrap: wrap; padding: 24px; }
+  .lbl {
+    position: absolute; left: 18px; bottom: 14px;
+    font-size: 11px; letter-spacing: 2px; font-weight: 800;
+    opacity: 0.7; color: #ffffff;
+  }
+  .lbl.dark { color: #0a0a0f; }
+  .card {
+    background: #ffffff;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.1);
+    width: 280px; height: 165px;
+    border-radius: 12px;
+    display: flex;
+    overflow: hidden;
+  }
+  .card .l { width: 46%; background: #0a0a0f; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .card .l img { max-width: 100%; height: auto; }
+  .card .r { flex: 1; padding: 18px 14px; font-size: 11px; line-height: 1.7; color: #374151; }
+  .card .r b { display: block; font-size: 14px; color: #0a0a0f; margin-bottom: 4px; }
+  .note {
+    background: #0a0a0f;
+    width: 140px; height: 190px;
+    border-radius: 6px 14px 14px 6px;
+    box-shadow: 0 16px 34px rgba(0,0,0,0.26);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 14px 16px 26px;
+  }
+  .note::before {
+    content: ""; position: absolute; left: 10px; top: 14px; bottom: 14px; width: 6px;
+    background: repeating-linear-gradient(#fafaf8 0 8px, transparent 8px 18px);
+    border-radius: 3px;
+  }
+  .note img { width: 100%; height: auto; }
+  .swatches {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .swatches div {
+    border-radius: 14px; padding: 16px 18px; min-height: 92px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    color: #ffffff; font-weight: 800; font-size: 16px;
+  }
+  .swatches small { font-weight: 600; font-size: 12px; opacity: 0.85; letter-spacing: 1px; margin-top: 2px; }
+  @media (max-width: 960px) {
+    .board { grid-template-columns: 1fr; }
+    .tile.primary { grid-row: auto; min-height: 280px; }
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="header">
+      <b>ART PRINT — CMYK BRAND IDENTITY</b>
+      <span>PRINT · BINDING · STATIONERY — MINYA, EGYPT</span>
+    </div>
+    <div class="tile primary"><img src="logo-cmyk-dark.svg" alt="Primary CMYK Dark"><span class="lbl">PRIMARY / KEY INK (K)</span></div>
+    <div class="tile light"><img src="logo-cmyk-light.svg" alt="CMYK On Paper"><span class="lbl dark">ON LIGHT PAPER</span></div>
+    <div class="tile violet"><img src="logo-cmyk-violet.svg" alt="CMYK On Violet"><span class="lbl">ON BRAND VIOLET</span></div>
+    <div class="tile icon-box"><img src="logo-mark.svg" alt="App Icon"><span class="lbl dark">APP ICON / FAVICON</span></div>
+    <div class="tile mock">
+      <div class="card">
+        <div class="l"><img src="logo-cmyk-dark.svg" alt="Business Card"></div>
+        <div class="r"><b>Art Print</b>Printing · Binding<br>Minya Plaza Mall<br>Next to Deraya Univ.<br>01126727618</div>
+      </div>
+      <div class="note"><img src="logo-cmyk-dark.svg" alt="Notebook"></div>
+    </div>
+    <div class="swatches">
+      <div style="background:#00c4e0;color:#0a0a0f">Cyan (C)<small>#00C4E0</small></div>
+      <div style="background:#ec008c">Magenta (M)<small>#EC008C</small></div>
+      <div style="background:#ffd000;color:#0a0a0f">Yellow (Y)<small>#FFD000</small></div>
+      <div style="background:#0a0a0f">Key Ink (K)<small>#0A0A0F</small></div>
+      <div style="background:#3d1a8c">Brand Violet<small>#3D1A8C</small></div>
+    </div>
+  </div>
+</body>
+</html>
+
